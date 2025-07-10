@@ -57,11 +57,11 @@ export default function Navbar() {
               {/* Home Dropdown */}
               <div
                 className="relative"
-                onMouseEnter={() => handleDropdownHover("home")}
+                onMouseEnter={() => handleDropdownHover("Registeration")}
                 onMouseLeave={handleDropdownLeave}
               >
                 <button className="text-gray-700 hover:text-blue-600 font-medium transition-colors flex items-center">
-                  Home
+                  Registeration
                   <svg
                     className="w-4 h-4 ml-1"
                     fill="none"
@@ -81,11 +81,13 @@ export default function Navbar() {
               {/* Services Dropdown */}
               <div
                 className="relative"
-                onMouseEnter={() => handleDropdownHover("services")}
+                onMouseEnter={() =>
+                  handleDropdownHover("Business Registeration")
+                }
                 onMouseLeave={handleDropdownLeave}
               >
                 <button className="text-gray-700 hover:text-blue-600 font-medium transition-colors flex items-center">
-                  Services
+                  Startup
                   <svg
                     className="w-4 h-4 ml-1"
                     fill="none"
@@ -105,11 +107,11 @@ export default function Navbar() {
               {/* Methodology Dropdown */}
               <div
                 className="relative"
-                onMouseEnter={() => handleDropdownHover("methodology")}
+                onMouseEnter={() => handleDropdownHover("MCA & Compliance")}
                 onMouseLeave={handleDropdownLeave}
               >
                 <button className="text-gray-700 hover:text-blue-600 font-medium transition-colors flex items-center">
-                  Methodology
+                  MCA & Compliance
                   <svg
                     className="w-4 h-4 ml-1"
                     fill="none"
@@ -129,11 +131,11 @@ export default function Navbar() {
               {/* Case Studies Dropdown */}
               <div
                 className="relative"
-                onMouseEnter={() => handleDropdownHover("case-studies")}
+                onMouseEnter={() => handleDropdownHover("GST")}
                 onMouseLeave={handleDropdownLeave}
               >
                 <button className="text-gray-700 hover:text-blue-600 font-medium transition-colors flex items-center">
-                  Case Studies
+                  GST
                   <svg
                     className="w-4 h-4 ml-1"
                     fill="none"
@@ -151,13 +153,37 @@ export default function Navbar() {
               </div>
 
               {/* About Dropdown */}
+
               <div
                 className="relative"
-                onMouseEnter={() => handleDropdownHover("about")}
+                onMouseEnter={() => handleDropdownHover("Trademark")}
                 onMouseLeave={handleDropdownLeave}
               >
                 <button className="text-gray-700 hover:text-blue-600 font-medium transition-colors flex items-center">
-                  About
+                  Trademark
+                  <svg
+                    className="w-4 h-4 ml-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <div
+                className="relative"
+                onMouseEnter={() => handleDropdownHover("Income Tax")}
+                onMouseLeave={handleDropdownLeave}
+              >
+                <button className="text-gray-700 hover:text-blue-600 font-medium transition-colors flex items-center">
+                  Income Tax
                   <svg
                     className="w-4 h-4 ml-1"
                     fill="none"
@@ -239,25 +265,43 @@ export default function Navbar() {
           {isOpen && (
             <div className="md:hidden mt-4 pb-4 space-y-3">
               {/* Mobile Dropdowns */}
-              <MobileDropdown title="Home" onClick={closeAllDropdowns}>
-                <MobileNavLink href="/" onClick={() => setIsOpen(false)}>
-                  Overview
-                </MobileNavLink>
+              <MobileDropdown title="Registeration" onClick={closeAllDropdowns}>
                 <MobileNavLink
-                  href="/features"
+                  href="/udyam-msme-registeration"
                   onClick={() => setIsOpen(false)}
                 >
-                  Features
+                  Udyam MSME Registration
                 </MobileNavLink>
                 <MobileNavLink
-                  href="/testimonials"
+                  href="/iec-registration"
                   onClick={() => setIsOpen(false)}
                 >
-                  Testimonials
+                  IEC Registeration
+                </MobileNavLink>
+                <MobileNavLink
+                  href="/fssai-registeration"
+                  onClick={() => setIsOpen(false)}
+                >
+                  FSSAI Registeration
+                </MobileNavLink>
+                <MobileNavLink
+                  href="/iso-registeration-online"
+                  onClick={() => setIsOpen(false)}
+                >
+                  ISO Registeration Online
+                </MobileNavLink>
+                <MobileNavLink
+                  href="/shop-and-establishment-license"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Shop & Establishment License
                 </MobileNavLink>
               </MobileDropdown>
 
-              <MobileDropdown title="Services" onClick={closeAllDropdowns}>
+              <MobileDropdown
+                title="Business Registeration"
+                onClick={closeAllDropdowns}
+              >
                 <MobileNavLink
                   href="/financial-audit"
                   onClick={() => setIsOpen(false)}
@@ -284,7 +328,10 @@ export default function Navbar() {
                 </MobileNavLink>
               </MobileDropdown>
 
-              <MobileDropdown title="Methodology" onClick={closeAllDropdowns}>
+              <MobileDropdown
+                title="MCA & Compliance"
+                onClick={closeAllDropdowns}
+              >
                 <MobileNavLink
                   href="/our-approach"
                   onClick={() => setIsOpen(false)}
@@ -326,7 +373,7 @@ export default function Navbar() {
                 </MobileNavLink>
               </MobileDropdown>
 
-              <MobileDropdown title="About" onClick={closeAllDropdowns}>
+              <MobileDropdown title="Income Tax" onClick={closeAllDropdowns}>
                 <MobileNavLink
                   href="/about-us"
                   onClick={() => setIsOpen(false)}
@@ -391,140 +438,252 @@ export default function Navbar() {
                 </h2>
 
                 {/* Home Dropdown Content */}
-                {activeDropdown === "home" && (
-                  <div className="grid md:grid-cols-3 gap-8">
-                    <DropdownCard
-                      title="Overview"
-                      href="/"
-                      description="Learn about our comprehensive audit services and how we can help your business."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="Features"
-                      href="/features"
-                      description="Discover the powerful features that make our audit services stand out."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="Testimonials"
-                      href="/testimonials"
-                      description="Hear from our satisfied clients about their experiences with our services."
-                      onClick={closeAllDropdowns}
-                    />
+                {activeDropdown === "Registeration" && (
+                  <div className="grid md:grid-cols-4 gap-8 overflow-auto">
+                    <Link href="/udyam-msme-registration">
+                      Udyam MSME Registeration
+                    </Link>
+                    <Link href="/iec-registeration">IEC Registeration</Link>
+                    <Link href="/fssai-registeration">FSSAI Registeration</Link>
+                    <Link href="/iso-registeration-online">
+                      ISO Registeration Online
+                    </Link>
+                    <Link href="/shop-establishment-license">
+                      Shop & Establishment License
+                    </Link>
+                    <Link href="/professional-tax-registeration">
+                      Professional Tax Registeration
+                    </Link>
+                    <Link href="/digital-signature-certificate">
+                      Digital Signature Certificate
+                    </Link>
+                    <Link href="/fcra-registeration">FCRA Registeration</Link>
+                    <Link href="/80g-and-12a-registeration">
+                      80G And 12A Registeration
+                    </Link>
+                    <Link href="/12aa-registeration">12AA Registeration</Link>
+                    <Link href="/icegate-registeration">
+                      ICEGATE Registeration
+                    </Link>
+                    <Link href="/icegate-registeration">
+                      ICEGATE Registeration
+                    </Link>
+                    <Link href="/darpan-registeration">
+                      Darpan Registeration
+                    </Link>
+                    <Link href="/lei-code-registeration">
+                      LEI Code Registeration
+                    </Link>
+                    <Link href="/apeda-registeration-online">
+                      APEDA Registeration Online
+                    </Link>
+                    <Link href="/apply-fssai-license-online">
+                      Apply FSSAI License Online
+                    </Link>
+                    <Link href="/digital-signature-dgft-version">
+                      Digital Signature - DGFT Version
+                    </Link>
+                    <Link href="/rcmc-registeration">RCMC Registeration</Link>
+                    <Link href="/nsic-registeration">NSIC Registeration</Link>
                   </div>
                 )}
 
                 {/* Services Dropdown Content */}
-                {activeDropdown === "services" && (
-                  <div className="grid md:grid-cols-3 gap-8">
-                    <DropdownCard
-                      title="Financial Audit"
-                      href="/financial-audit"
-                      description="Comprehensive review of your financial statements for accuracy and compliance."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="Tax Audit"
-                      href="/tax-audit"
-                      description="Expert examination of your tax returns and compliance with tax laws."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="Compliance Audit"
-                      href="/compliance-audit"
-                      description="Ensure your business meets all regulatory requirements and standards."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="IT Audit"
-                      href="/it-audit"
-                      description="Evaluation of your IT infrastructure, policies, and operations."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="Operational Audit"
-                      href="/operational-audit"
-                      description="Review of your business operations for efficiency and effectiveness."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="Risk Assessment"
-                      href="/risk-assessment"
-                      description="Identify and mitigate potential risks to your business."
-                      onClick={closeAllDropdowns}
-                    />
+                {activeDropdown === "Business Registeration" && (
+                  <div className="grid md:grid-cols-3 gap-8 overflow-auto">
+                    <Link href="/private-limited-company-registeration">
+                      Private Limited Company Registeration
+                    </Link>
+                    <Link href="/llp-registeration-online">
+                      LLP Registeration Online
+                    </Link>
+                    <Link href="/one-person-company-registeration">
+                      One Person Company Registeration
+                    </Link>
+                    <Link href="/partnership-firm-registeration">
+                      Partnership Firm Registeration
+                    </Link>
+                    <Link href="/sole-proprietorship-registeration">
+                      Sole Proprietorship Registeration
+                    </Link>
+                    <Link href="/indian-subsidiary-registeration">
+                      Indian Subsidiary Registeration
+                    </Link>
+                    <Link href="/startup-india-registeration">
+                      Startup India Registeration
+                    </Link>
+                    <Link href="/section-8-company-registeration">
+                      Section 8 Company Registeration
+                    </Link>
+                    <Link href="/ngo-registeration-online">
+                      NGO Registeration Online
+                    </Link>
+                    <Link href="/trust-registeration">Trust Registeration</Link>
+                    <Link href="/society-registeration">
+                      Society Registeration
+                    </Link>
+                    <Link href="/uae-business-registeration">
+                      UAE Business Registeration
+                    </Link>
                   </div>
                 )}
 
                 {/* Methodology Dropdown Content */}
-                {activeDropdown === "methodology" && (
-                  <div className="grid md:grid-cols-3 gap-8">
-                    <DropdownCard
-                      title="Our Approach"
-                      href="/our-approach"
-                      description="Learn about our unique methodology for conducting thorough audits."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="Standards"
-                      href="/standards"
-                      description="We adhere to the highest industry standards and best practices."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="Technology"
-                      href="/technology"
-                      description="Discover the cutting-edge tools we use to deliver accurate results."
-                      onClick={closeAllDropdowns}
-                    />
+                {activeDropdown === "MCA & Compliance" && (
+                  <div className="grid md:grid-cols-4 gap-8 overflow-auto">
+                    <Link href="/annual-compliance-for-private-limited-company">
+                      Annual Compliance For Private Limited Company
+                    </Link>
+                    <Link href="/annual-filling-for-llp">
+                      Annual Filling For LLP
+                    </Link>
+                    <Link href="/section-8-company-compliance">
+                      Section 8 Company Compliance
+                    </Link>
+                    <Link href="/annual-compliance-for-one-person-company">
+                      Annual Compliance For One Person Company
+                    </Link>
+                    <Link href="/dir-8-kyc-filling-online">
+                      DIR 8 KYC Filling Online
+                    </Link>
+                    <Link href="/share-transfer">Share Transfer</Link>
+                    <Link href="/adt-1-filing">ADT 1 Filing</Link>
+                    <Link href="/partnership-firm-compliance">
+                      Partnership Firm Compliance
+                    </Link>
+                    <Link href="/dpt-3-filing">DPT 3 Filing</Link>
+                    <Link href="/sole-proprietorship-compliance">
+                      Sole Proprietorship Compliance
+                    </Link>
+                    <Link href="/llp-form-11-filing">LLP Form 11 Filing</Link>
+                    <Link href="/din-reactivation-online">
+                      DIN Reactivation Online
+                    </Link>
                   </div>
                 )}
 
                 {/* Case Studies Dropdown Content */}
-                {activeDropdown === "case-studies" && (
-                  <div className="grid md:grid-cols-3 gap-8">
-                    <DropdownCard
-                      title="Financial Sector"
-                      href="/case-studies/financial"
-                      description="See how we helped financial institutions improve their operations."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="Manufacturing"
-                      href="/case-studies/manufacturing"
-                      description="Our audit solutions for manufacturing businesses."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="Technology"
-                      href="/case-studies/technology"
-                      description="Case studies from our work with tech companies."
-                      onClick={closeAllDropdowns}
-                    />
+                {activeDropdown === "GST" && (
+                  <div className="grid md:grid-cols-4 gap-8 overflow-auto">
+                    <Link href="/gst-registeration-online">
+                      GST Registeration Online
+                    </Link>
+                    <Link href="/gst-return-filing">GST Return Filing</Link>
+                    <Link href="/gst-lut-filing">GST LUT Filing</Link>
+                    <Link href="/gst-registeration-cancellation">
+                      GST Registeration Cancellation
+                    </Link>
+                    <Link href="/gst-advisory-services">
+                      GST Advisory Services
+                    </Link>
+                    <Link href="/gst-annual-return-filing">
+                      GST Annual Return Filing
+                    </Link>
+                    <Link href="/gst-notice-reply">GST Notice Reply</Link>
+                    <Link href="/gst-revocation-online">
+                      GST Revocation Online
+                    </Link>
+                    <Link href="/gst-registeration-for-foreigners">
+                      GST Registeration For Foreigners
+                    </Link>
+                    <Link href="/gst-registeration-amendments">
+                      GST Registeration Amendments
+                    </Link>
+                    <Link href="/gst-invoicing-and-filing-software">
+                      GST Invoicing And Filing Software
+                    </Link>
+                    <Link href="/din-reactivation-online">
+                      DIN Reactivation Online
+                    </Link>
                   </div>
                 )}
 
                 {/* About Dropdown Content */}
-                {activeDropdown === "about" && (
-                  <div className="grid md:grid-cols-3 gap-8">
-                    <DropdownCard
-                      title="About Us"
-                      href="/about-us"
-                      description="Learn about our company history, mission, and values."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="Our Team"
-                      href="/team"
-                      description="Meet the experts behind our audit services."
-                      onClick={closeAllDropdowns}
-                    />
-                    <DropdownCard
-                      title="Careers"
-                      href="/careers"
-                      description="Join our team of professional auditors."
-                      onClick={closeAllDropdowns}
-                    />
+                {activeDropdown === "Income Tax" && (
+                  <div className="grid md:grid-cols-4 gap-8 overflow-auto">
+                    <Link href="/income-tax-return-filing">
+                      Income Tax Return Filing
+                    </Link>
+                    <Link href="/tds-return-filing">TDS Return Filing</Link>
+                    <Link href="/pf-return-filing">PF Return Filing</Link>
+                    <Link href="/esi-return-filing">ESI Return Filing</Link>
+                    <Link href="/income-tax-notice-reply">
+                      Income Tax Notice Reply
+                    </Link>
+                    <Link href="/tan-registeration-online">
+                      TAN Registeration Online
+                    </Link>
+                    <Link href="/business-tax-filing">Business Tax Filing</Link>
+                    <Link href="/gst-revocation-online">
+                      GST Revocation Online
+                    </Link>
+                    <Link href="/gst-registeration-for-foreigners">
+                      GST Registeration For Foreigners
+                    </Link>
+                    <Link href="/gst-registeration-amendments">
+                      GST Registeration Amendments
+                    </Link>
+                    <Link href="/gst-invoicing-and-filing-software">
+                      GST Invoicing And Filing Software
+                    </Link>
+                    <Link href="/din-reactivation-online">
+                      DIN Reactivation Online
+                    </Link>
+                    <Link href="/itr-1-form-filing">ITR 1 Form Filing</Link>
+                    <Link href="/itr-2-form-filing">ITR 2 Form Filing</Link>
+                    <Link href="/itr-3-form-filing">ITR 3 Form Filing</Link>
+                    <Link href="/itr-4-form-filing">ITR 4 Form Filing</Link>
+                    <Link href="/itr-5-form-filing">ITR 5 Form Filing</Link>
+                    <Link href="/itr-6-form-filing">ITR 6 Form Filing</Link>
+                    <Link href="/itr-7-form-filing">ITR 7 Form Filing</Link>
+                    <Link href="/15ca-and-15cb-filing">
+                      15CA And 15CB Filing
+                    </Link>
+                  </div>
+                )}
+
+                {/* TRADEMARK */}
+
+                {activeDropdown === "Trademark" && (
+                  <div className="grid md:grid-cols-4 gap-8 overflow-auto">
+                    <Link href="/trademark-registeration">
+                      Trademark Registeration
+                    </Link>
+                    <Link href="/trademark-renewal">Trademark Renewal</Link>
+                    <Link href="/trademark-objection">Trademark Objection</Link>
+                    <Link href="/trademark-rectification">
+                      Trademark Rectification
+                    </Link>
+                    <Link href="/trademark-assignment">
+                      Trademark Assignment
+                    </Link>
+                    <Link href="/international-trademark-registeration">
+                      International Trademark Registeration
+                    </Link>
+                    <Link href="/trademark-opposition">
+                      Trademark Opposition
+                    </Link>
+                    <Link href="/trademark-transfer">Trademark Transfer</Link>
+                    <Link href="/expedited-trademark-registeration">
+                      Expedited Trademark Registeration
+                    </Link>
+                    <Link href="/gst-registeration-amendments">
+                      GST Registeration Amendments
+                    </Link>
+                    <Link href="/logo-designing">Logo Designing</Link>
+                    <Link href="/wordmark-registeration">
+                      Wordmark Registeration
+                    </Link>
+                    <Link href="/trademark-hearing">Trademark Hearing</Link>
+                    <Link href="/itr-2-form-filing">ITR 2 Form Filing</Link>
+                    <Link href="/itr-3-form-filing">ITR 3 Form Filing</Link>
+                    <Link href="/itr-4-form-filing">ITR 4 Form Filing</Link>
+                    <Link href="/itr-5-form-filing">ITR 5 Form Filing</Link>
+                    <Link href="/itr-6-form-filing">ITR 6 Form Filing</Link>
+                    <Link href="/itr-7-form-filing">ITR 7 Form Filing</Link>
+                    <Link href="/15ca-and-15cb-filing">
+                      15CA And 15CB Filing
+                    </Link>
                   </div>
                 )}
 
@@ -671,7 +830,7 @@ function Button({
   fullWidth = false,
   onClick,
 }) {
-  const baseClasses = `px-6 py-2 rounded-md font-medium transition-all duration-300 ${
+  const baseClasses = `px-2 py-2 rounded-md font-medium transition-all duration-300 ${
     fullWidth ? "w-full" : ""
   }`;
 
