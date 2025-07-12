@@ -494,7 +494,7 @@ export default function Navbar() {
                     <Link href="/private-limited-company-registration">
                       Private Limited Company Registration
                     </Link>
-                    <Link href="/llp-registeration-online">
+                    <Link href="/llp-registration-your-gateway-to-a-secure-business-future">
                       LLP Registeration Online
                     </Link>
                     <Link href="/one-person-company-registeration">
