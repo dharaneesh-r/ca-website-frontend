@@ -491,8 +491,8 @@ export default function Navbar() {
                 {/* Services Dropdown Content */}
                 {activeDropdown === "Business Registeration" && (
                   <div className="grid md:grid-cols-3 gap-8 overflow-auto">
-                    <Link href="/private-limited-company-registeration">
-                      Private Limited Company Registeration
+                    <Link href="/private-limited-company-registration">
+                      Private Limited Company Registration
                     </Link>
                     <Link href="/llp-registeration-online">
                       LLP Registeration Online
