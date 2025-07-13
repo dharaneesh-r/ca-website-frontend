@@ -503,27 +503,27 @@ export default function Navbar() {
                     <Link href="/partnership-firm-registration">
                       Partnership Firm Registration
                     </Link>
-                    <Link href="/sole-proprietorship-registeration">
-                      Sole Proprietorship Registeration
+                    <Link href="/sole-proprietorship-registration">
+                      Sole Proprietorship Registration
                     </Link>
-                    <Link href="/indian-subsidiary-registeration">
-                      Indian Subsidiary Registeration
+                    <Link href="/indian-subsidiary-registration">
+                      Indian Subsidiary Registration
                     </Link>
-                    <Link href="/startup-india-registeration">
-                      Startup India Registeration
+                    <Link href="/startup-india-registration">
+                      Startup India Registration
                     </Link>
-                    <Link href="/section-8-company-registeration">
-                      Section 8 Company Registeration
+                    <Link href="/section-8-company-registration">
+                      Section 8 Company Registration
                     </Link>
-                    <Link href="/ngo-registeration-online">
-                      NGO Registeration Online
+                    <Link href="/ngo-registration-online">
+                      NGO Registration Online
                     </Link>
-                    <Link href="/trust-registeration">Trust Registeration</Link>
-                    <Link href="/society-registeration">
-                      Society Registeration
+                    <Link href="/trust-registration">Trust Registration</Link>
+                    <Link href="/society-registration">
+                      Society Registration
                     </Link>
-                    <Link href="/uae-business-registeration">
-                      UAE Business Registeration
+                    <Link href="/uae-business-registration">
+                      UAE Business Registration
                     </Link>
                   </div>
                 )}
