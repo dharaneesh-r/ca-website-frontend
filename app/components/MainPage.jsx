@@ -5,6 +5,7 @@ import Image from "next/image";
 import { FiSend } from "react-icons/fi";
 import axios from "axios";
 import BreakLine from "./BreakLine";
+import Chatbot from "./Chatbot";
 
 // Enhanced animation variants
 const containerVariants = {
@@ -287,6 +288,7 @@ const MainPage = () => {
         </motion.div>
       </div>
       <BreakLine />
+      <Chatbot />
     </div>
   );
 };
