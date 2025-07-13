@@ -44,15 +44,14 @@ const ArticleCRUD = () => {
     tags: [],
   });
 
-  const API_BASE = "http://localhost:8080/article";
-
+  const API_BASE = "https://ca-website-backend.vercel.app/article";
   // Fetch articles
   const fetchArticles = async () => {
     setLoading(true);
     try {
       const response = await axios.get(API_BASE);
       setArticles(response.data.data);
-      console.log(response.data.data)
+      console.log(response.data.data);
     } catch (error) {
       console.error("Error fetching articles:", error);
     } finally {

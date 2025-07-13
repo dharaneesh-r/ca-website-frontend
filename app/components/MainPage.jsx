@@ -83,9 +83,12 @@ const MainPage = () => {
     setError(null);
 
     try {
-      const response = await axios.post("http://localhost:8080/phonenumber", {
-        phoneNumber: phoneNumber,
-      });
+      const response = await axios.post(
+        "https://ca-website-backend.vercel.app/phonenumber",
+        {
+          phoneNumber: phoneNumber,
+        }
+      );
 
       if (response.status === 201) {
         setPhoneNumber("");
@@ -206,7 +209,7 @@ const MainPage = () => {
                   whileHover={{
                     backgroundColor: "rgba(255,255,255,1)",
                   }}
-                  key="phone-input" 
+                  key="phone-input"
                 />
 
                 {/* Submit button */}
