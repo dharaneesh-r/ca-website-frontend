@@ -500,8 +500,8 @@ export default function Navbar() {
                     <Link href="/one-person-company-opc-registration-your-gateway-to-entrepreneurship">
                       One Person Company Registeration
                     </Link>
-                    <Link href="/partnership-firm-registeration">
-                      Partnership Firm Registeration
+                    <Link href="/partnership-firm-registration">
+                      Partnership Firm Registration
                     </Link>
                     <Link href="/sole-proprietorship-registeration">
                       Sole Proprietorship Registeration
