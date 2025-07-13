@@ -291,7 +291,7 @@ export default function Navbar() {
                   ISO Registration Online
                 </MobileNavLink>
                 <MobileNavLink
-                  href="/shop-and-establishment-license"
+                  href="/shop-and-establishment-registration-in-india-complete-guide"
                   onClick={() => setIsOpen(false)}
                 >
                   Shop & Establishment License
@@ -448,7 +448,7 @@ export default function Navbar() {
                     <Link href="/iso-registration-online">
                       ISO Registration Online
                     </Link>
-                    <Link href="/shop-establishment-license">
+                    <Link href="/shop-and-establishment-registration-in-india-complete-guide">
                       Shop & Establishment License
                     </Link>
                     <Link href="/professional-tax-registration">
