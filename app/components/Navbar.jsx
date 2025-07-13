@@ -57,11 +57,11 @@ export default function Navbar() {
               {/* Home Dropdown */}
               <div
                 className="relative"
-                onMouseEnter={() => handleDropdownHover("Registeration")}
+                onMouseEnter={() => handleDropdownHover("Registration")}
                 onMouseLeave={handleDropdownLeave}
               >
                 <button className="text-gray-700 hover:text-blue-600 font-medium transition-colors flex items-center">
-                  Registeration
+                  Registration
                   <svg
                     className="w-4 h-4 ml-1"
                     fill="none"
@@ -82,7 +82,7 @@ export default function Navbar() {
               <div
                 className="relative"
                 onMouseEnter={() =>
-                  handleDropdownHover("Business Registeration")
+                  handleDropdownHover("Business Registration")
                 }
                 onMouseLeave={handleDropdownLeave}
               >
@@ -265,9 +265,9 @@ export default function Navbar() {
           {isOpen && (
             <div className="md:hidden mt-4 pb-4 space-y-3">
               {/* Mobile Dropdowns */}
-              <MobileDropdown title="Registeration" onClick={closeAllDropdowns}>
+              <MobileDropdown title="Registration" onClick={closeAllDropdowns}>
                 <MobileNavLink
-                  href="/udyam-msme-registeration"
+                  href="/udyam-msme-registration"
                   onClick={() => setIsOpen(false)}
                 >
                   Udyam MSME Registration
@@ -276,19 +276,19 @@ export default function Navbar() {
                   href="/iec-registration"
                   onClick={() => setIsOpen(false)}
                 >
-                  IEC Registeration
+                  IEC Registration
                 </MobileNavLink>
                 <MobileNavLink
-                  href="/fssai-registeration"
+                  href="/fssai-registration"
                   onClick={() => setIsOpen(false)}
                 >
-                  FSSAI Registeration
+                  FSSAI Registration
                 </MobileNavLink>
                 <MobileNavLink
-                  href="/iso-registeration-online"
+                  href="/iso-registration-online"
                   onClick={() => setIsOpen(false)}
                 >
-                  ISO Registeration Online
+                  ISO Registration Online
                 </MobileNavLink>
                 <MobileNavLink
                   href="/shop-and-establishment-license"
@@ -299,7 +299,7 @@ export default function Navbar() {
               </MobileDropdown>
 
               <MobileDropdown
-                title="Business Registeration"
+                title="Business Registration"
                 onClick={closeAllDropdowns}
               >
                 <MobileNavLink
@@ -438,44 +438,44 @@ export default function Navbar() {
                 </h2>
 
                 {/* Home Dropdown Content */}
-                {activeDropdown === "Registeration" && (
+                {activeDropdown === "Registration" && (
                   <div className="grid md:grid-cols-4 gap-8 overflow-auto">
                     <Link href="/udyam-msme-registration">
-                      Udyam MSME Registeration
+                      Udyam MSME Registration
                     </Link>
-                    <Link href="/iec-registeration">IEC Registeration</Link>
-                    <Link href="/fssai-registeration">FSSAI Registeration</Link>
-                    <Link href="/iso-registeration-online">
-                      ISO Registeration Online
+                    <Link href="/iec-registration">IEC Registration</Link>
+                    <Link href="/fssai-registration">FSSAI Registration</Link>
+                    <Link href="/iso-registration-online">
+                      ISO Registration Online
                     </Link>
                     <Link href="/shop-establishment-license">
                       Shop & Establishment License
                     </Link>
-                    <Link href="/professional-tax-registeration">
-                      Professional Tax Registeration
+                    <Link href="/professional-tax-registration">
+                      Professional Tax Registration
                     </Link>
                     <Link href="/digital-signature-certificate">
                       Digital Signature Certificate
                     </Link>
-                    <Link href="/fcra-registeration">FCRA Registeration</Link>
-                    <Link href="/80g-and-12a-registeration">
-                      80G And 12A Registeration
+                    <Link href="/fcra-registration">FCRA Registration</Link>
+                    <Link href="/80g-and-12a-registration">
+                      80G And 12A Registration
                     </Link>
-                    <Link href="/12aa-registeration">12AA Registeration</Link>
-                    <Link href="/icegate-registeration">
-                      ICEGATE Registeration
+                    <Link href="/12aa-registration">12AA Registration</Link>
+                    <Link href="/icegate-registration">
+                      ICEGATE Registration
                     </Link>
-                    <Link href="/icegate-registeration">
-                      ICEGATE Registeration
+                    <Link href="/icegate-registration">
+                      ICEGATE Registration
                     </Link>
-                    <Link href="/darpan-registeration">
-                      Darpan Registeration
+                    <Link href="/darpan-registration">
+                      Darpan Registration
                     </Link>
-                    <Link href="/lei-code-registeration">
-                      LEI Code Registeration
+                    <Link href="/lei-code-registration">
+                      LEI Code Registration
                     </Link>
-                    <Link href="/apeda-registeration-online">
-                      APEDA Registeration Online
+                    <Link href="/apeda-registration-online">
+                      APEDA Registration Online
                     </Link>
                     <Link href="/apply-fssai-license-online">
                       Apply FSSAI License Online
@@ -483,22 +483,22 @@ export default function Navbar() {
                     <Link href="/digital-signature-dgft-version">
                       Digital Signature - DGFT Version
                     </Link>
-                    <Link href="/rcmc-registeration">RCMC Registeration</Link>
-                    <Link href="/nsic-registeration">NSIC Registeration</Link>
+                    <Link href="/rcmc-registration">RCMC Registration</Link>
+                    <Link href="/nsic-registration">NSIC Registration</Link>
                   </div>
                 )}
 
                 {/* Services Dropdown Content */}
-                {activeDropdown === "Business Registeration" && (
+                {activeDropdown === "Business Registration" && (
                   <div className="grid md:grid-cols-3 gap-8 overflow-auto">
                     <Link href="/private-limited-company-registration">
                       Private Limited Company Registration
                     </Link>
                     <Link href="/llp-registration-your-gateway-to-a-secure-business-future">
-                      LLP Registeration Online
+                      LLP Registration Online
                     </Link>
                     <Link href="/one-person-company-opc-registration-your-gateway-to-entrepreneurship">
-                      One Person Company Registeration
+                      One Person Company Registration
                     </Link>
                     <Link href="/partnership-firm-registration">
                       Partnership Firm Registration
@@ -565,13 +565,13 @@ export default function Navbar() {
                 {/* Case Studies Dropdown Content */}
                 {activeDropdown === "GST" && (
                   <div className="grid md:grid-cols-4 gap-8 overflow-auto">
-                    <Link href="/gst-registeration-online">
-                      GST Registeration Online
+                    <Link href="/gst-registration-online">
+                      GST Registration Online
                     </Link>
                     <Link href="/gst-return-filing">GST Return Filing</Link>
                     <Link href="/gst-lut-filing">GST LUT Filing</Link>
-                    <Link href="/gst-registeration-cancellation">
-                      GST Registeration Cancellation
+                    <Link href="/gst-registration-cancellation">
+                      GST Registration Cancellation
                     </Link>
                     <Link href="/gst-advisory-services">
                       GST Advisory Services
@@ -583,11 +583,11 @@ export default function Navbar() {
                     <Link href="/gst-revocation-online">
                       GST Revocation Online
                     </Link>
-                    <Link href="/gst-registeration-for-foreigners">
-                      GST Registeration For Foreigners
+                    <Link href="/gst-registration-for-foreigners">
+                      GST Registration For Foreigners
                     </Link>
-                    <Link href="/gst-registeration-amendments">
-                      GST Registeration Amendments
+                    <Link href="/gst-registration-amendments">
+                      GST Registration Amendments
                     </Link>
                     <Link href="/gst-invoicing-and-filing-software">
                       GST Invoicing And Filing Software
@@ -610,18 +610,18 @@ export default function Navbar() {
                     <Link href="/income-tax-notice-reply">
                       Income Tax Notice Reply
                     </Link>
-                    <Link href="/tan-registeration-online">
-                      TAN Registeration Online
+                    <Link href="/tan-registration-online">
+                      TAN Registration Online
                     </Link>
                     <Link href="/business-tax-filing">Business Tax Filing</Link>
                     <Link href="/gst-revocation-online">
                       GST Revocation Online
                     </Link>
-                    <Link href="/gst-registeration-for-foreigners">
-                      GST Registeration For Foreigners
+                    <Link href="/gst-registration-for-foreigners">
+                      GST Registration For Foreigners
                     </Link>
-                    <Link href="/gst-registeration-amendments">
-                      GST Registeration Amendments
+                    <Link href="/gst-registration-amendments">
+                      GST Registration Amendments
                     </Link>
                     <Link href="/gst-invoicing-and-filing-software">
                       GST Invoicing And Filing Software
@@ -646,8 +646,8 @@ export default function Navbar() {
 
                 {activeDropdown === "Trademark" && (
                   <div className="grid md:grid-cols-4 gap-8 overflow-auto">
-                    <Link href="/trademark-registeration">
-                      Trademark Registeration
+                    <Link href="/trademark-registration">
+                      Trademark Registration
                     </Link>
                     <Link href="/trademark-renewal">Trademark Renewal</Link>
                     <Link href="/trademark-objection">Trademark Objection</Link>
@@ -657,22 +657,22 @@ export default function Navbar() {
                     <Link href="/trademark-assignment">
                       Trademark Assignment
                     </Link>
-                    <Link href="/international-trademark-registeration">
-                      International Trademark Registeration
+                    <Link href="/international-trademark-registration">
+                      International Trademark Registration
                     </Link>
                     <Link href="/trademark-opposition">
                       Trademark Opposition
                     </Link>
                     <Link href="/trademark-transfer">Trademark Transfer</Link>
-                    <Link href="/expedited-trademark-registeration">
-                      Expedited Trademark Registeration
+                    <Link href="/expedited-trademark-registration">
+                      Expedited Trademark Registration
                     </Link>
-                    <Link href="/gst-registeration-amendments">
-                      GST Registeration Amendments
+                    <Link href="/gst-registration-amendments">
+                      GST Registration Amendments
                     </Link>
                     <Link href="/logo-designing">Logo Designing</Link>
-                    <Link href="/wordmark-registeration">
-                      Wordmark Registeration
+                    <Link href="/wordmark-registration">
+                      Wordmark Registration
                     </Link>
                     <Link href="/trademark-hearing">Trademark Hearing</Link>
                     <Link href="/itr-2-form-filing">ITR 2 Form Filing</Link>
