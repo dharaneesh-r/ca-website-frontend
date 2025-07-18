@@ -58,14 +58,12 @@ export default function ArticlePage({ params }) {
         if (!response.data.data) {
           setError("Article not found");
         } else {
-          // Handle both array and object responses
           const articleData = Array.isArray(response.data.data)
             ? response.data.data[0]
             : response.data.data;
 
           setArticle(articleData);
 
-          // Initialize expanded sections
           const expanded = {};
           articleData?.headings?.forEach((heading) => {
             expanded[heading._id] = true;
@@ -106,7 +104,6 @@ export default function ArticlePage({ params }) {
         if (currentSection && currentSection !== activeSection) {
           setActiveSection(currentSection);
 
-          // Update active tab based on current section
           const sectionToTabMap = {
             "overview-section": "overview",
             "registration-section": "registration",
@@ -177,9 +174,9 @@ export default function ArticlePage({ params }) {
 
   if (!category || loading || error || !article) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <motion.div
-          className="bg-white p-8 rounded-3xl shadow-2xl max-w-md w-full text-center border border-gray-200"
+          className="bg-white p-8 rounded-xl shadow-lg max-w-md w-full text-center border border-gray-200"
           initial={{ opacity: 0, scale: 0.8, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
@@ -190,7 +187,7 @@ export default function ArticlePage({ params }) {
               animate={{ opacity: 1 }}
               className="text-red-600 font-semibold text-lg"
             >
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
                 <FiX className="w-8 h-8 text-red-600" />
               </div>
               {error}
@@ -202,8 +199,7 @@ export default function ArticlePage({ params }) {
               className="space-y-6"
             >
               <div className="relative">
-                <div className="h-16 w-16 mx-auto border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
-                <div className="absolute inset-0 h-16 w-16 mx-auto border-4 border-indigo-200 rounded-full"></div>
+                <div className="h-16 w-16 mx-auto border-4 border-gray-300 border-t-blue-600 rounded-full animate-spin"></div>
               </div>
               <div className="space-y-2">
                 <p className="text-gray-700 font-medium text-lg">
@@ -224,7 +220,6 @@ export default function ArticlePage({ params }) {
     );
   }
 
-  // Define tabs based on available content
   const tabs = [
     { id: "overview", name: "Overview", icon: <FiInfo className="mr-2" /> },
     {
@@ -245,7 +240,6 @@ export default function ArticlePage({ params }) {
     { id: "faq", name: "FAQs", icon: <FiHelpCircle className="mr-2" /> },
   ];
 
-  // Create sections based on available data
   const allSections = [
     {
       id: "overview-section",
@@ -261,13 +255,13 @@ export default function ArticlePage({ params }) {
             {article.points.points.map((point, index) => (
               <motion.div
                 key={index}
-                className="flex items-start bg-gradient-to-r from-indigo-50 to-purple-50 p-5 rounded-2xl border border-indigo-200 hover:border-indigo-300 transition-all duration-300 hover:shadow-lg"
-                whileHover={{ scale: 1.02, y: -2 }}
+                className="flex items-start bg-white p-5 rounded-xl border border-gray-200 hover:border-blue-200 transition-all duration-300 hover:shadow-sm"
+                whileHover={{ y: -2 }}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.1 }}
               >
-                <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full p-2 mr-4 mt-1 flex-shrink-0">
+                <div className="bg-blue-600 rounded-full p-2 mr-4 mt-1 flex-shrink-0">
                   <FiCheck className="w-4 h-4 text-white" />
                 </div>
                 <span className="text-gray-800 font-medium leading-relaxed">
@@ -291,14 +285,14 @@ export default function ArticlePage({ params }) {
         >
           {article.sections.map((section, sectionIndex) => (
             <div key={section._id} className="space-y-6">
-              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-200 shadow-sm">
+              <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
                 <h3 className="font-bold text-gray-800 text-xl mb-4 flex items-center">
                   <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center mr-3">
                     <FiBookOpen className="w-4 h-4 text-white" />
                   </div>
                   {section.title}
                 </h3>
-                <p className="text-gray-600 text-base leading-relaxed font-medium">
+                <p className="text-gray-600 text-base leading-relaxed">
                   {section.description}
                 </p>
               </div>
@@ -311,16 +305,16 @@ export default function ArticlePage({ params }) {
                   {section.keypoints.points.map((point, index) => (
                     <motion.div
                       key={index}
-                      className="flex items-start bg-white p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-md transition-all duration-300"
+                      className="flex items-start bg-white p-5 rounded-xl border border-gray-200 hover:border-blue-200 hover:shadow-sm transition-all duration-300"
                       whileHover={{ x: 4 }}
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.1 }}
                     >
-                      <div className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4 mt-0.5 flex-shrink-0">
+                      <div className="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-4 mt-0.5 flex-shrink-0">
                         {index + 1}
                       </div>
-                      <span className="text-gray-700 font-medium leading-relaxed">
+                      <span className="text-gray-700 leading-relaxed">
                         {point}
                       </span>
                     </motion.div>
@@ -350,14 +344,14 @@ export default function ArticlePage({ params }) {
             )
             .map((heading, headingIndex) => (
               <div key={heading._id} className="space-y-6">
-                <h3 className="text-2xl font-bold text-gray-800 mb-6 pb-3 border-b-2 border-green-200 flex items-center">
+                <h3 className="text-2xl font-bold text-gray-800 mb-6 pb-3 border-b border-gray-200 flex items-center">
                   <FiShield className="mr-3 text-green-600" />
                   {heading.heading}
                 </h3>
                 {heading.description.map((item, idx) => (
                   <motion.div
                     key={idx}
-                    className="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-2xl border border-green-200 shadow-sm hover:shadow-md transition-all duration-300"
+                    className="bg-gray-50 p-6 rounded-xl border border-gray-200 hover:shadow-sm transition-all duration-300"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: idx * 0.1 }}
@@ -366,22 +360,22 @@ export default function ArticlePage({ params }) {
                       <FiAward className="mr-2 text-green-600" />
                       {item.title}
                     </h4>
-                    <p className="text-gray-600 text-base leading-relaxed mb-4 font-medium">
+                    <p className="text-gray-600 text-base leading-relaxed mb-4">
                       {item.description}
                     </p>
                     <div className="grid gap-3">
                       {item.keypoints.points.map((point, pointIdx) => (
                         <motion.div
                           key={pointIdx}
-                          className="bg-white p-4 rounded-xl border border-gray-200 hover:border-green-300 hover:shadow-md transition-all duration-300"
+                          className="bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-200 transition-all duration-300"
                           whileHover={{ scale: 1.01 }}
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: pointIdx * 0.1 }}
                         >
                           <div className="flex items-start">
-                            <FiArrowRight className="text-green-600 mr-3 mt-1 flex-shrink-0" />
-                            <span className="text-gray-700 font-medium leading-relaxed">
+                            <FiArrowRight className="text-blue-600 mr-3 mt-1 flex-shrink-0" />
+                            <span className="text-gray-700 leading-relaxed">
                               {point}
                             </span>
                           </div>
@@ -411,27 +405,27 @@ export default function ArticlePage({ params }) {
             )
             .map((heading, headingIndex) => (
               <div key={heading._id} className="space-y-6">
-                <h3 className="text-2xl font-bold text-gray-800 mb-6 pb-3 border-b-2 border-purple-200 flex items-center">
-                  <FiTrendingUp className="mr-3 text-purple-600" />
+                <h3 className="text-2xl font-bold text-gray-800 mb-6 pb-3 border-b border-gray-200 flex items-center">
+                  <FiTrendingUp className="mr-3 text-blue-600" />
                   {heading.heading}
                 </h3>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {heading.description.map((item, idx) => (
                     <motion.div
                       key={idx}
-                      className="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl border border-purple-200 shadow-sm hover:shadow-lg transition-all duration-300"
+                      className="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-sm transition-all duration-300"
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: idx * 0.1 }}
-                      whileHover={{ scale: 1.02, y: -4 }}
+                      whileHover={{ y: -4 }}
                     >
                       <h4 className="text-lg font-bold text-gray-800 mb-4 flex items-center">
-                        <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full flex items-center justify-center mr-3">
+                        <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mr-3">
                           <FiUsers className="w-5 h-5 text-white" />
                         </div>
                         {item.title}
                       </h4>
-                      <p className="text-gray-600 text-sm leading-relaxed mb-4 font-medium">
+                      <p className="text-gray-600 text-sm leading-relaxed mb-4">
                         {item.description}
                       </p>
                       <div className="space-y-2">
@@ -440,10 +434,8 @@ export default function ArticlePage({ params }) {
                             key={pointIdx}
                             className="flex items-start text-sm"
                           >
-                            <FiCheck className="text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
-                            <span className="text-gray-700 font-medium">
-                              {point}
-                            </span>
+                            <FiCheck className="text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                            <span className="text-gray-700">{point}</span>
                           </div>
                         ))}
                       </div>
@@ -468,24 +460,19 @@ export default function ArticlePage({ params }) {
           {article.faq.map((faq, index) => (
             <motion.div
               key={faq._id}
-              className="bg-white border border-gray-200 rounded-2xl p-6 hover:border-indigo-300 hover:shadow-xl transition-all duration-300"
-              whileHover={{
-                boxShadow: "0 20px 40px -12px rgba(99, 102, 241, 0.15)",
-              }}
+              className="bg-white border border-gray-200 rounded-xl p-6 hover:border-blue-200 hover:shadow-sm transition-all duration-300"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
             >
               <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-start">
-                <span className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-full w-10 h-10 flex items-center justify-center text-sm font-bold mr-4 mt-0.5 flex-shrink-0">
+                <span className="bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center text-sm font-bold mr-4 mt-0.5 flex-shrink-0">
                   Q{index + 1}
                 </span>
                 {faq.question}
               </h3>
-              <div className="ml-14 pl-4 border-l-4 border-indigo-400 bg-gradient-to-r from-indigo-50/50 to-transparent rounded-r-xl py-3">
-                <p className="text-gray-700 font-medium leading-relaxed">
-                  {faq.answer}
-                </p>
+              <div className="ml-14 pl-4 border-l-2 border-blue-400 bg-blue-50/50 rounded-r-lg py-3">
+                <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
               </div>
             </motion.div>
           ))}
@@ -501,21 +488,19 @@ export default function ArticlePage({ params }) {
         <meta name="description" content={article.points.points.join(" ")} />
       </Head>
 
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+      <div className="min-h-screen bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-          {/* Enhanced Header Section */}
+          {/* Header Section */}
           <motion.header
-            className="text-center bg-white p-8 sm:p-12 rounded-3xl shadow-2xl border border-gray-200 mb-8 relative overflow-hidden"
+            className="text-center bg-white p-8 sm:p-12 rounded-xl shadow-sm border border-gray-200 mb-8 relative"
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-600"></div>
-            <div className="absolute top-4 right-4 w-20 h-20 bg-gradient-to-r from-indigo-100 to-purple-100 rounded-full opacity-50"></div>
-            <div className="absolute bottom-4 left-4 w-16 h-16 bg-gradient-to-r from-purple-100 to-pink-100 rounded-full opacity-50"></div>
+            <div className="absolute top-0 left-0 w-full h-1 bg-blue-600"></div>
 
             <motion.h1
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-6 leading-tight"
+              className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.5 }}
@@ -529,20 +514,20 @@ export default function ArticlePage({ params }) {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4, duration: 0.5 }}
             >
-              <div className="flex items-center bg-gradient-to-r from-indigo-100 to-purple-100 px-6 py-3 rounded-full">
-                <FiClock className="mr-2 text-indigo-600" />
+              <div className="flex items-center bg-gray-100 px-6 py-3 rounded-full">
+                <FiClock className="mr-2 text-gray-600" />
                 <span className="font-medium">
                   Updated: {new Date(article.updatedAt).toLocaleDateString()}
                 </span>
               </div>
-              <div className="flex items-center bg-gradient-to-r from-purple-100 to-pink-100 px-6 py-3 rounded-full">
-                <FiBookOpen className="mr-2 text-purple-600" />
+              <div className="flex items-center bg-gray-100 px-6 py-3 rounded-full">
+                <FiBookOpen className="mr-2 text-gray-600" />
                 <span className="font-medium">
                   {article.points.points.length} Key Points
                 </span>
               </div>
-              <div className="flex items-center bg-gradient-to-r from-pink-100 to-indigo-100 px-6 py-3 rounded-full">
-                <FiHelpCircle className="mr-2 text-pink-600" />
+              <div className="flex items-center bg-gray-100 px-6 py-3 rounded-full">
+                <FiHelpCircle className="mr-2 text-gray-600" />
                 <span className="font-medium">{article.faq.length} FAQs</span>
               </div>
             </motion.div>
@@ -552,24 +537,24 @@ export default function ArticlePage({ params }) {
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Left Content */}
             <div className="lg:w-3/4" ref={contentRef}>
-              {/* Enhanced Tab Navigation */}
+              {/* Tab Navigation */}
               <motion.nav
-                className="w-full bg-white rounded-3xl shadow-xl border border-gray-200 p-3 mb-8 sticky top-4 z-10 backdrop-blur-sm bg-white/95"
+                className="w-full bg-white rounded-xl shadow-sm border border-gray-200 p-2 mb-8 sticky top-4 z-10"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.5 }}
               >
-                <div className="flex overflow-x-auto scrollbar-hide gap-2 pb-2">
+                <div className="flex overflow-x-auto scrollbar-hide gap-1">
                   {tabs.map((tab, index) => (
                     <motion.button
                       key={tab.id}
                       onClick={() => handleTabClick(tab.id)}
-                      className={`px-6 py-4 text-sm font-bold rounded-2xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
+                      className={`px-4 py-3 text-sm font-medium rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                         activeTab === tab.id
-                          ? "bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-600 text-white shadow-lg scale-105"
-                          : "text-gray-700 hover:text-indigo-600 hover:bg-gradient-to-r hover:from-indigo-50 hover:to-purple-50 border border-gray-200 hover:border-indigo-300"
+                          ? "bg-blue-600 text-white shadow-md"
+                          : "text-gray-700 hover:text-blue-600 hover:bg-gray-100 border border-gray-200"
                       }`}
-                      whileHover={{ scale: activeTab === tab.id ? 1.05 : 1.02 }}
+                      whileHover={{ scale: activeTab === tab.id ? 1.02 : 1.01 }}
                       whileTap={{ scale: 0.98 }}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -591,12 +576,12 @@ export default function ArticlePage({ params }) {
                   <motion.section
                     key={section.id}
                     id={section.id}
-                    className="bg-white p-8 rounded-3xl shadow-xl border border-gray-200 hover:shadow-2xl transition-shadow duration-300"
+                    className="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-300"
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1, duration: 0.5 }}
                   >
-                    <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 pb-4 border-b-2 border-gray-200">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 pb-4 border-b border-gray-200">
                       {section.title}
                     </h2>
                     {section.content}
@@ -605,17 +590,17 @@ export default function ArticlePage({ params }) {
               </div>
             </div>
 
-            {/* Enhanced Right Sidebar */}
+            {/* Right Sidebar */}
             <div className="lg:w-1/4">
               {/* Mobile TOC Toggle */}
               <motion.button
-                className="lg:hidden w-full bg-white p-4 rounded-3xl shadow-xl border border-gray-200 mb-6 flex items-center justify-between font-medium text-gray-700 sticky top-4 z-10"
+                className="lg:hidden w-full bg-white p-4 rounded-xl shadow-sm border border-gray-200 mb-6 flex items-center justify-between font-medium text-gray-700 sticky top-4 z-10"
                 onClick={() => setIsMobileTocOpen(!isMobileTocOpen)}
-                whileHover={{ scale: 1.02 }}
+                whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
               >
                 <span className="flex items-center">
-                  <FiList className="mr-2 text-indigo-600" />
+                  <FiList className="mr-2 text-blue-600" />
                   Table of Contents
                 </span>
                 {isMobileTocOpen ? <FiX /> : <FiMenu />}
@@ -624,28 +609,28 @@ export default function ArticlePage({ params }) {
               {/* Desktop TOC */}
               <div className="hidden lg:block sticky top-24">
                 <motion.div
-                  className="bg-white p-6 rounded-3xl shadow-xl border border-gray-200"
+                  className="bg-white p-6 rounded-xl shadow-sm border border-gray-200"
                   initial={{ opacity: 0, x: 30 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.4, duration: 0.5 }}
                 >
                   <div className="flex items-center mb-6 pb-4 border-b border-gray-200">
-                    <FiList className="text-indigo-600 mr-3" />
+                    <FiList className="text-blue-600 mr-3" />
                     <h3 className="font-bold text-gray-900 text-lg">
                       Table of Contents
                     </h3>
                   </div>
-                  <nav className="space-y-3">
+                  <nav className="space-y-2">
                     {allSections.map((section, index) => (
                       <motion.button
                         key={section.id}
                         onClick={() => scrollToSection(section.id)}
-                        className={`block w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 ${
+                        className={`block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 ${
                           activeSection === section.id
-                            ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md"
-                            : "text-gray-700 hover:text-indigo-600 hover:bg-gradient-to-r hover:from-indigo-50 hover:to-purple-50 border border-gray-200 hover:border-indigo-300"
+                            ? "bg-blue-600 text-white shadow-sm"
+                            : "text-gray-700 hover:text-blue-600 hover:bg-gray-50 border border-gray-200"
                         }`}
-                        whileHover={{ scale: 1.02, x: 4 }}
+                        whileHover={{ x: 4 }}
                         whileTap={{ scale: 0.98 }}
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -662,21 +647,21 @@ export default function ArticlePage({ params }) {
               <AnimatePresence>
                 {isMobileTocOpen && (
                   <motion.div
-                    className="lg:hidden bg-white p-6 rounded-3xl shadow-xl border border-gray-200 mb-6"
+                    className="lg:hidden bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-6"
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <nav className="space-y-3">
+                    <nav className="space-y-2">
                       {allSections.map((section, index) => (
                         <motion.button
                           key={section.id}
                           onClick={() => scrollToSection(section.id)}
-                          className={`block w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 ${
+                          className={`block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 ${
                             activeSection === section.id
-                              ? "bg-gradient-to-r from-indigo-500 to-purple-600                          text-white shadow-md"
-                              : "text-gray-700 hover:text-indigo-600 hover:bg-gradient-to-r hover:from-indigo-50 hover:to-purple-50 border border-gray-200"
+                              ? "bg-blue-600 text-white shadow-sm"
+                              : "text-gray-700 hover:text-blue-600 hover:bg-gray-50 border border-gray-200"
                           }`}
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
@@ -692,29 +677,29 @@ export default function ArticlePage({ params }) {
 
               {/* Additional Resources Card */}
               <motion.div
-                className="bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-3xl shadow-lg border border-indigo-200 mt-6"
+                className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mt-6"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
               >
                 <h3 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
-                  <FiHelpCircle className="mr-2 text-indigo-600" />
+                  <FiHelpCircle className="mr-2 text-blue-600" />
                   Need Help?
                 </h3>
                 <p className="text-gray-600 text-sm mb-4">
                   Our experts are ready to assist you with your business
                   registration and compliance needs.
                 </p>
-                <button className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3 px-4 rounded-xl font-bold hover:shadow-lg transition-all duration-300">
+                <button className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-700 transition-all duration-300">
                   Contact Us
                 </button>
               </motion.div>
             </div>
           </div>
 
-          {/* Enhanced Footer */}
+          {/* Footer */}
           <motion.footer
-            className="text-center bg-white p-6 rounded-3xl shadow-xl border border-gray-200 mt-8"
+            className="text-center bg-white p-6 rounded-xl shadow-sm border border-gray-200 mt-8"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.5 }}
@@ -722,13 +707,13 @@ export default function ArticlePage({ params }) {
             <div className="flex flex-col sm:flex-row justify-center items-center space-y-3 sm:space-y-0 sm:space-x-8">
               <p className="font-medium text-gray-600 text-sm sm:text-base">
                 Article created on{" "}
-                <span className="text-indigo-600 font-bold">
+                <span className="text-gray-800 font-semibold">
                   {new Date(article.createdAt).toLocaleDateString()}
                 </span>
               </p>
               <p className="font-medium text-gray-600 text-sm sm:text-base">
                 Last updated:{" "}
-                <span className="text-purple-600 font-bold">
+                <span className="text-gray-800 font-semibold">
                   {new Date(article.updatedAt).toLocaleDateString()}
                 </span>
               </p>
